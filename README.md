@@ -70,7 +70,7 @@ Replace the URL and the anon key with your values. Save the file.
 - **Login says "invalid credentials" right after sign-up:** the account was created but never confirmed because **Confirm email** was ON. Delete the unconfirmed user in **Authentication → Users** (or turn confirmation OFF first), then sign up again.
 - **Do not edit the SQL to bypass confirmation.** Email confirmation and rate limits are server settings in the Supabase Dashboard, not table rules. The app already signs a user in straight after sign-up whenever the project allows it.
 
-New cloud accounts start with sample trades in Main Account and Backtesting. Use **Settings → Clear sample data** when you are ready to start fresh. Progress logs on sign-out, so each user sees only their own data.
+New cloud accounts start with one sample trade in Main Account and one in Backtesting. Use **Settings → Clear sample data** to remove them when you are ready to start fresh. Progress logs on sign-out, so each user sees only their own data.
 
 ## Custom tabs
 

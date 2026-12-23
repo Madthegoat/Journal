@@ -2792,7 +2792,7 @@ function makeSampleTrade(workspaceId, def, index) {
   }
   return normalizeTrade(base);
 }
-function seedWorkspace(workspaceId) {
+function seedWorkspace(workspaceId, allDefs) {
   const mainDefs = [
     { offset: 16, h: 9, m: 35, xh: 10, xm: 20, pair: 'EURUSD', dir: 'long', tf: '15m', sl: 12, tp: 24, mode: 'tp', risk: 1, strategy: 'Breakout', c: [1, 1, 1, 1], shots: 11, shotsUp: true,
       notes: 'Higher timeframe trend aligned and price broke the opening range with volume. I waited for the retest, sized to plan and let the trade run to target. Disciplined execution.' },
@@ -2838,9 +2838,11 @@ function seedWorkspace(workspaceId) {
       notes: 'Pullback test in a strong trend. Waited for the level and followed the plan, but momentum faded. Disciplined process, the outcome was random.' }
   ];
   const defs = workspaceId === 'backtest' ? backtestDefs : mainDefs;
+  // New accounts get one sample trade per built-in workspace. The landing preview shows all of them.
+  const list = allDefs ? defs : defs.slice(0, 1);
   return {
     settings: defaultSettings(workspaceId),
-    trades: defs.map(function (def, index) { return makeSampleTrade(workspaceId, def, index); }).filter(Boolean)
+    trades: list.map(function (def, index) { return makeSampleTrade(workspaceId, def, index); }).filter(Boolean)
   };
 }
 
@@ -3483,7 +3485,7 @@ async function enterCloudSession(initialSession) {
   if (seeded) {
     scheduleCloudSync('main');
     scheduleCloudSync('backtest');
-    toast('Welcome, @' + usernameOf() + '. Both workspaces are seeded with sample trades.', 'info');
+    toast('Welcome, @' + usernameOf() + '. Main Account and Backtesting each start with one sample trade.', 'info');
   }
 }
 function sessionExpired() {
@@ -4060,7 +4062,7 @@ function renderLanding() {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   const mount = $('#landingPreviewMount');
   if (!mount) return;
-  const ws = seedWorkspace('main');
+  const ws = seedWorkspace('main', true);
   const st = computeStats(ws.trades);
   const prevMonth = calendarMonth;
   const now = new Date();
@@ -5959,7 +5961,7 @@ async function handleAuthSubmit(e) {
           });
           return;
         }
-        toast('Welcome to Mad Trading, @' + usernameOf() + '. Both workspaces are ready with sample trades.', 'success');
+        toast('Welcome to Mad Trading, @' + usernameOf() + '. Main Account and Backtesting each start with one sample trade.', 'success');
       } else {
         demoSignUp(email, pass, username);
         setAuthBusy(false);
